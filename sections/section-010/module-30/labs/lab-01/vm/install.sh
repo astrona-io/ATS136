@@ -109,7 +109,8 @@ preload() {
 
 # Run a command as the learner, in the learner's home directory.
 as_student() {
-  sudo -u student -H --chdir /home/student "$@"
+  # sudo --chdir needs a sudoers CWD rule, which the base image lacks; cd in a shell.
+  sudo -u student -H sh -c 'cd /home/student && exec "$@"' sh "$@"
 }
 
 # Write stdin to a file in the learner's home, owned by the learner.
