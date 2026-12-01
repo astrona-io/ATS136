@@ -1,0 +1,210 @@
+# Final domain knowledge check across all modules.
+schema_version: 1
+kind: question_bank
+id: ats136-final
+course_id: ATS136
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats136-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why an application can work on one computer and fail on another.
+  source_readings:
+  - sections/section-010/module-10/course-010-it-works-on-my-machine.md
+  prompt: A Python web app runs on your laptop. On a test server, it fails at start with an import error for its web framework. What is the most likely cause?
+  options:
+  - id: a
+    text: The code was changed when it was copied to the server.
+    explanation: Copying does not change the code. The difference is in what the server has installed.
+  - id: b
+    text: The server has a faster processor than the laptop.
+    explanation: Speed does not cause an import error. The error says a dependency is missing.
+  - id: c
+    text: The test server does not have the framework installed, or has a different version of it.
+    explanation: Correct. A missing or different dependency is the classic cause of "it works on my machine".
+  correct_option: c
+  explanation: A program depends on an interpreter, libraries and settings. When one of them is missing or different on another machine, the program fails there.
+- id: ats136-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what an image holds.
+  source_readings:
+  - sections/section-010/module-10/course-010-it-works-on-my-machine.md
+  prompt: Which description of an image is right?
+  options:
+  - id: a
+    text: A running copy of a program with its own process ID.
+    explanation: That describes a container, which is a process started from an image.
+  - id: b
+    text: A complete computer in software with its own kernel.
+    explanation: That describes a virtual machine. An image has no kernel of its own.
+  - id: c
+    text: A package that holds a program together with the files and settings it needs to run.
+    explanation: Correct. The image carries the program and its dependencies, so every machine starts the same files.
+  correct_option: c
+  explanation: An image is the package. A container is the running process that starts from it.
+- id: ats136-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe a container as an isolated process.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: On a Linux host, what is a running container?
+  options:
+  - id: a
+    text: A small virtual machine that boots its own Linux kernel.
+    explanation: A container does not boot a kernel. It runs on the host kernel.
+  - id: b
+    text: A compressed file that the host unpacks into a folder.
+    explanation: That is closer to an image. A container is a running process.
+  - id: c
+    text: A normal process that the kernel gives its own view of processes, network, files and host name.
+    explanation: Correct. A container is a process with namespaces and cgroups around it.
+  - id: d
+    text: A user account with limited rights.
+    explanation: User accounts do not give a separate process list or network.
+  correct_option: c
+  explanation: The container engine asks the Linux kernel for namespaces and a cgroup, then starts the program inside them. On the host it is still a normal process.
+- id: ats136-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the kernel feature that limits what a container can see.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: Inside a container, `ps` shows only one process with PID 1, although the host runs many processes. Which Linux kernel feature causes this?
+  options:
+  - id: a
+    text: A control group, which hides processes that use too much memory.
+    explanation: Control groups limit how much a process may use; they do not hide other processes.
+  - id: b
+    text: A PID namespace, which gives the container its own process list.
+    explanation: Correct. Namespaces decide what a process can see.
+  - id: c
+    text: The image, which deletes the other processes.
+    explanation: An image holds files. It cannot remove processes from the host.
+  correct_option: b
+  explanation: Namespaces isolate what a process sees (processes, network, mounts, host name). Control groups limit what it uses.
+- id: ats136-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the job of the Docker CLI.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: What does the `docker` command do when you type `docker ps`?
+  options:
+  - id: a
+    text: It reads the container list straight from the kernel.
+    explanation: The CLI does not talk to the kernel. It asks `dockerd`.
+  - id: b
+    text: It sends a request to Docker Engine and prints the answer.
+    explanation: Correct. The CLI is a client; Docker Engine does the work.
+  - id: c
+    text: It starts a new daemon that lists containers and then exits.
+    explanation: The daemon runs all the time as a service. The CLI only sends a request to it.
+  correct_option: b
+  explanation: The Docker CLI is the client. It turns each command into an API request for `dockerd` and prints the reply.
+- id: ats136-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the job of dockerd.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: Which part of Docker pulls images, creates containers and sets up their networks and storage?
+  options:
+  - id: a
+    text: The Docker CLI.
+    explanation: The CLI only sends requests.
+  - id: b
+    text: runc.
+    explanation: runc only starts one container process when containerd asks it to.
+  - id: c
+    text: Docker Hub.
+    explanation: Docker Hub is a registry that stores images; it does not run containers on your machine.
+  - id: d
+    text: Docker Engine, through its daemon `dockerd`.
+    explanation: Correct. `dockerd` is the server that does the work.
+  correct_option: d
+  explanation: Docker Engine's daemon, `dockerd`, manages images, containers, networks, volumes and logs.
+- id: ats136-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the role of the Docker socket.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  - sections/section-010/module-20/course-020-from-docker-run-to-a-running-container.md
+  prompt: What is `/var/run/docker.sock`?
+  options:
+  - id: a
+    text: The configuration file of Docker Engine.
+    explanation: Docker Engine reads its settings from `/etc/docker/daemon.json`, not from the socket.
+  - id: b
+    text: The socket file on which `dockerd` listens for API requests from the CLI.
+    explanation: Correct. The CLI and the daemon on one machine talk through this socket.
+  - id: c
+    text: A log file with the output of all containers.
+    explanation: Container logs are kept elsewhere; the socket carries requests.
+  correct_option: b
+  explanation: A socket is a special file two programs use to talk. `dockerd` listens on `/var/run/docker.sock`.
+- id: ats136-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between Docker Desktop and Docker Engine.
+  source_readings:
+  - sections/section-010/module-30/course-010-desktop-or-engine.md
+  prompt: A team needs Docker on a new Ubuntu server in the cloud. Which product do they install?
+  options:
+  - id: a
+    text: Docker Desktop, because it includes Docker Engine.
+    explanation: Docker Desktop is a desktop app with a virtual machine; a server does not need it.
+  - id: b
+    text: Docker Engine from Docker's apt repository.
+    explanation: Correct. A Linux server runs Docker Engine directly on its kernel.
+  - id: c
+    text: Ubuntu's `docker.io` package, because it is the official Docker package.
+    explanation: '`docker.io` is maintained by Ubuntu, not Docker, and Docker''s guide removes it.'
+  correct_option: b
+  explanation: Docker Engine is for Linux servers. Docker Desktop wraps Docker Engine in a virtual machine for desktops.
+- id: ats136-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why the install adds Docker's GPG key.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  prompt: Why does the install save `docker.asc` in `/etc/apt/keyrings` before `apt update`?
+  options:
+  - id: a
+    text: apt needs the key to verify packages from Docker's repository; `Signed-By` points to it.
+    explanation: Correct. Without the key, apt refuses the repository.
+  - id: b
+    text: The key is the license that allows you to use Docker Engine.
+    explanation: The key only signs packages. Docker Engine is open source.
+  - id: c
+    text: The key logs you in to Docker Hub.
+    explanation: Docker Hub login uses `docker login`, not an apt key.
+  correct_option: a
+  explanation: apt checks the signature of every repository. The `Signed-By` line in `docker.sources` names the key for Docker's repository.
+- id: ats136-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a pinned Docker Engine version.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  prompt: You must install exactly Docker Engine `5:29.10.1-1~ubuntu.24.04~noble`. Which command does that?
+  options:
+  - id: a
+    text: '`sudo apt install docker-ce docker-ce-cli containerd.io`'
+    explanation: Without a version, apt installs the newest one.
+  - id: b
+    text: '`sudo apt install docker-ce=5:29.10.1-1~ubuntu.24.04~noble docker-ce-cli=5:29.10.1-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`'
+    explanation: Correct. `package=version` pins the version of the Engine and the CLI.
+  - id: c
+    text: '`sudo apt install docker.io=29.10.1`'
+    explanation: '`docker.io` is Ubuntu''s package, and the version string is not in the right form.'
+  correct_option: b
+  explanation: apt pins a version with `package=version`. The version string comes from `apt list --all-versions docker-ce`.

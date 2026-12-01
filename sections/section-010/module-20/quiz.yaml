@@ -1,0 +1,173 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats136-010-02
+course_id: ATS136
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: What Is Docker?
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats136-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the job of the Docker CLI.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: What does the `docker` command do when you type `docker ps`?
+  options:
+  - id: a
+    text: It reads the container list straight from the kernel.
+    explanation: The CLI does not talk to the kernel. It asks `dockerd`.
+  - id: b
+    text: It sends a request to Docker Engine and prints the answer.
+    explanation: Correct. The CLI is a client; Docker Engine does the work.
+  - id: c
+    text: It starts a new daemon that lists containers and then exits.
+    explanation: The daemon runs all the time as a service. The CLI only sends a request to it.
+  correct_option: b
+  explanation: The Docker CLI is the client. It turns each command into an API request for `dockerd` and prints the reply.
+- id: ats136-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the job of dockerd.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: Which part of Docker pulls images, creates containers and sets up their networks and storage?
+  options:
+  - id: a
+    text: The Docker CLI.
+    explanation: The CLI only sends requests.
+  - id: b
+    text: runc.
+    explanation: runc only starts one container process when containerd asks it to.
+  - id: c
+    text: Docker Hub.
+    explanation: Docker Hub is a registry that stores images; it does not run containers on your machine.
+  - id: d
+    text: Docker Engine, through its daemon `dockerd`.
+    explanation: Correct. `dockerd` is the server that does the work.
+  correct_option: d
+  explanation: Docker Engine's daemon, `dockerd`, manages images, containers, networks, volumes and logs.
+- id: ats136-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the role of the Docker socket.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  - sections/section-010/module-20/course-020-from-docker-run-to-a-running-container.md
+  prompt: What is `/var/run/docker.sock`?
+  options:
+  - id: a
+    text: The configuration file of Docker Engine.
+    explanation: Docker Engine reads its settings from `/etc/docker/daemon.json`, not from the socket.
+  - id: b
+    text: The socket file on which `dockerd` listens for API requests from the CLI.
+    explanation: Correct. The CLI and the daemon on one machine talk through this socket.
+  - id: c
+    text: A log file with the output of all containers.
+    explanation: Container logs are kept elsewhere; the socket carries requests.
+  correct_option: b
+  explanation: A socket is a special file two programs use to talk. `dockerd` listens on `/var/run/docker.sock`.
+- id: ats136-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Place containerd and runc under Docker Engine.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: Which statement about containerd and runc is right?
+  options:
+  - id: a
+    text: runc is a registry and containerd is a command-line client.
+    explanation: runc is a low-level runtime and containerd a container runtime; neither is a registry or a client.
+  - id: b
+    text: '`dockerd` hands containers to containerd, and containerd calls runc to start each container process.'
+    explanation: Correct. This is the chain under Docker Engine.
+  - id: c
+    text: They are only used by Docker Desktop on macOS.
+    explanation: Docker Engine on Linux uses them too; `docker version` lists both.
+  correct_option: b
+  explanation: dockerd manages the high-level work, containerd manages container life on the host, and runc asks the kernel for namespaces and cgroups.
+- id: ats136-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell Docker Desktop and Docker Engine apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: You set up a Linux server to run containers in production. What do you install?
+  options:
+  - id: a
+    text: Docker Engine and the Docker CLI as packages from Docker's repository.
+    explanation: Correct. A Linux server already has the kernel Docker Engine needs.
+  - id: b
+    text: Docker Desktop, because Docker Engine cannot run without it.
+    explanation: Docker Engine runs on its own on Linux. Docker Desktop wraps it in a virtual machine for desktops.
+  - id: c
+    text: Only the Docker CLI, because it runs containers by itself.
+    explanation: The CLI needs a Docker Engine to talk to.
+  correct_option: a
+  explanation: Docker Desktop is a desktop app that runs Docker Engine in a small Linux virtual machine. On a Linux server you install Docker Engine directly.
+- id: ats136-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain which registry a short image name uses.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-parts-of-docker.md
+  prompt: You run `docker run nginx`. Where does Docker look for the image when it is not on the machine yet?
+  options:
+  - id: a
+    text: Docker Hub, because the name has no registry in front of it.
+    explanation: Correct. Docker Hub is the default registry.
+  - id: b
+    text: The nginx.org website.
+    explanation: Docker pulls images only from registries.
+  - id: c
+    text: Any registry the machine has used before.
+    explanation: Without a registry in the name, Docker always uses Docker Hub.
+  correct_option: a
+  explanation: An image name without a registry host means Docker Hub (`docker.io`).
+- id: ats136-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Order the steps of docker run.
+  source_readings:
+  - sections/section-010/module-20/course-020-from-docker-run-to-a-running-container.md
+  prompt: You run `docker run hello-world` for the first time. Which order of steps is right?
+  options:
+  - id: a
+    text: CLI sends the request, `dockerd` pulls the image, containerd and runc start the process, `dockerd` streams the output back.
+    explanation: Correct. This is the path of the command.
+  - id: b
+    text: runc pulls the image, the CLI starts the process, Docker Hub prints the output.
+    explanation: runc does not pull images, and the CLI does not start processes.
+  - id: c
+    text: The CLI pulls the image itself, then hands the file to the kernel.
+    explanation: The CLI only sends the request; `dockerd` does the pull.
+  correct_option: a
+  explanation: The CLI asks `dockerd`. `dockerd` pulls a missing image, asks containerd to run the container, containerd uses runc, and `dockerd` returns the output.
+- id: ats136-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the client and server blocks of docker version.
+  source_readings:
+  - sections/section-010/module-20/course-020-from-docker-run-to-a-running-container.md
+  prompt: '`docker version` prints the `Client:` block and then an error instead of the `Server:` block. What does this tell you?'
+  options:
+  - id: a
+    text: 'The CLI works but cannot reach `dockerd`: the daemon is not running or the socket is closed to you.'
+    explanation: Correct. The server block is the daemon's answer.
+  - id: b
+    text: The Docker CLI is not installed.
+    explanation: The client block comes from the CLI, so the CLI is installed.
+  - id: c
+    text: Docker Hub is down.
+    explanation: '`docker version` does not contact Docker Hub.'
+  correct_option: a
+  explanation: The client block always comes from the local `docker` program. The server block needs an answer from `dockerd` through the Docker socket.

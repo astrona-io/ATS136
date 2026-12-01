@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">A container is an isolated process on one Linux kernel</title>
+  <desc id="desc">One Linux kernel at the bottom. Above it run normal host processes (bash, sshd) and two containers. Each container is a process with its own namespaces (PID, network, mount, host name), a cgroup that limits memory and CPU, and a file system unpacked from an image.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="40" width="200" height="170" rx="8" class="box"/>
+  <text x="120" y="66" text-anchor="middle" class="label">HOST PROCESSES</text>
+  <text x="120" y="110" text-anchor="middle" class="code">bash</text>
+  <text x="120" y="140" text-anchor="middle" class="code">sshd</text>
+  <text x="120" y="170" text-anchor="middle" class="code">dockerd</text>
+  <rect x="250" y="40" width="270" height="170" rx="8" class="blue"/>
+  <text x="385" y="66" text-anchor="middle" class="strong">container: web</text>
+  <text x="385" y="94" text-anchor="middle" class="code">nginx (PID 1 inside)</text>
+  <rect x="266" y="108" width="238" height="30" rx="6" class="frame"/>
+  <text x="385" y="128" text-anchor="middle">namespaces: PID, net, mount, UTS</text>
+  <rect x="266" y="144" width="238" height="26" rx="6" class="ask"/>
+  <text x="385" y="162" text-anchor="middle">cgroup: memory, CPU limits</text>
+  <text x="385" y="194" text-anchor="middle">files from image nginx</text>
+  <rect x="550" y="40" width="270" height="170" rx="8" class="blue"/>
+  <text x="685" y="66" text-anchor="middle" class="strong">container: db</text>
+  <text x="685" y="94" text-anchor="middle" class="code">postgres (PID 1 inside)</text>
+  <rect x="566" y="108" width="238" height="30" rx="6" class="frame"/>
+  <text x="685" y="128" text-anchor="middle">namespaces: PID, net, mount, UTS</text>
+  <rect x="566" y="144" width="238" height="26" rx="6" class="ask"/>
+  <text x="685" y="162" text-anchor="middle">cgroup: memory, CPU limits</text>
+  <text x="685" y="194" text-anchor="middle">files from image postgres</text>
+  <path d="M120 210 V250 M385 210 V250 M685 210 V250" class="line"/>
+  <rect x="20" y="250" width="800" height="56" rx="8" class="ok"/>
+  <text x="420" y="284" text-anchor="middle" class="strong">one Linux kernel, shared by every process and every container</text>
+</svg>

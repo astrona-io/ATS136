@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Why an app works on one machine and not on another</title>
+  <desc id="desc">Top row: without containers, the app code is copied to two hosts; host A has Python 3.14 and the framework, so the app works; host B has Python 3.10 and no framework, so the app fails. Bottom row: with containers, the image holds the app, Python 3.14 and the framework, and both hosts start the same image, so the app works on both.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text x="20" y="28" class="label">WITHOUT CONTAINERS</text>
+  <rect x="20" y="44" width="170" height="60" rx="8" class="box"/>
+  <text x="105" y="79" text-anchor="middle" class="code">app.py</text>
+  <path d="M190 74 L300 60 M190 74 L300 120" class="line"/>
+  <rect x="300" y="36" width="300" height="46" rx="8" class="ok"/>
+  <text x="315" y="64">Host A: Python 3.14 + framework</text>
+  <text x="620" y="64" class="good strong">app works</text>
+  <rect x="300" y="98" width="300" height="46" rx="8" class="drop"/>
+  <text x="315" y="126">Host B: Python 3.10, no framework</text>
+  <text x="620" y="126" class="bad strong">app fails</text>
+  <text x="20" y="200" class="label">WITH CONTAINERS</text>
+  <rect x="20" y="216" width="170" height="110" rx="8" class="blue"/>
+  <text x="105" y="240" text-anchor="middle" class="strong">image</text>
+  <text x="105" y="266" text-anchor="middle" class="code">app.py</text>
+  <text x="105" y="288" text-anchor="middle" class="code">Python 3.14</text>
+  <text x="105" y="310" text-anchor="middle" class="code">framework</text>
+  <path d="M190 270 L300 240 M190 270 L300 300" class="line"/>
+  <rect x="300" y="216" width="300" height="46" rx="8" class="ok"/>
+  <text x="315" y="244">Host A: container engine</text>
+  <text x="620" y="244" class="good strong">app works</text>
+  <rect x="300" y="278" width="300" height="46" rx="8" class="ok"/>
+  <text x="315" y="306">Host B: container engine</text>
+  <text x="620" y="306" class="good strong">app works</text>
+</svg>

@@ -1,0 +1,138 @@
+# Course manifest for ATS136 - Container Basics (Docker Fundamentals, ATP026).
+#
+# Docker Fundamentals has no certification exam: the certification block
+# names the course (code DOCKER), as in the Tekton track, with no domain,
+# weight or exam key. The domain weight is in ATP026 path.yaml.
+training:
+  id: ATS136
+  title: 'Docker Fundamentals: Container Basics'
+  maturity: alpha
+  description: 'Beginner course material for the Container Basics domain of Docker Fundamentals: what
+    a container is, how it differs from a virtual machine, the parts of Docker, and how to install Docker
+    Engine on Ubuntu and run a first container.
+
+    '
+  certification:
+    name: Docker Fundamentals
+    code: DOCKER
+    provider: Astrona
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Container Basics
+  description: 'What a container is, what Docker is made of, and how to install Docker Engine and run
+    a first container.
+
+    '
+  status: alpha
+  content:
+  - type: reading
+    title: Container Basics
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: What Is A Container?
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: It Works On My Machine
+    path: sections/section-010/module-10/course-010-it-works-on-my-machine.md
+  - type: reading
+    title: A Container Is An Isolated Process
+    path: sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  - type: reading
+    title: Containers And Virtual Machines
+    path: sections/section-010/module-10/course-030-containers-and-virtual-machines.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: What Is A Container?'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: What Is Docker?
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: The Parts Of Docker
+    path: sections/section-010/module-20/course-010-the-parts-of-docker.md
+  - type: reading
+    title: From docker run To A Running Container
+    path: sections/section-010/module-20/course-020-from-docker-run-to-a-running-container.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: What Is Docker?'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Install Docker Engine And Run A First Container
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Docker Desktop Or Docker Engine
+    path: sections/section-010/module-30/course-010-desktop-or-engine.md
+  - type: reading
+    title: Install Docker Engine On Ubuntu
+    path: sections/section-010/module-30/course-020-install-docker-engine.md
+  - type: reading
+    title: Check The Installation With docker version And docker info
+    path: sections/section-010/module-30/course-030-docker-version-and-info.md
+  - type: reading
+    title: 'Your First Container: hello-world'
+    path: sections/section-010/module-30/course-040-hello-world-explained.md
+  - type: reading
+    title: Install Docker Engine And Run Hello World — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Install Docker Engine And Run Hello World
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: container-basics
+    task_kind: build
+    learning_goals:
+    - Install Docker Engine from Docker's own apt repository on Ubuntu
+    - Let a normal user run docker through the docker group
+    - Run hello-world in a named container and read the Engine version
+    tags:
+    - docker-engine
+    - install
+    - docker-group
+    - hello-world
+    resources:
+    - name: Install Docker Engine on Ubuntu
+      url: https://docs.docker.com/engine/install/ubuntu/
+    - name: Linux post-installation steps for Docker Engine
+      url: https://docs.docker.com/engine/install/linux-postinstall/
+  - type: reading
+    title: Install Docker Engine And Run Hello World — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Install Docker Engine And Run A First Container'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70

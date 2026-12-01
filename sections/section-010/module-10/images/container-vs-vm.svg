@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Virtual machines compared with containers</title>
+  <desc id="desc">Left: hardware, a hypervisor, and two virtual machines, each with its own kernel, operating system, libraries and app. Right: hardware, one host operating system and kernel, a container engine, and two containers that each hold only an app and its libraries.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text x="200" y="26" text-anchor="middle" class="label">VIRTUAL MACHINES</text>
+  <rect x="30" y="40" width="160" height="160" rx="8" class="blue"/>
+  <text x="110" y="64" text-anchor="middle" class="strong">VM 1</text>
+  <text x="110" y="96" text-anchor="middle" class="code">app</text>
+  <text x="110" y="124" text-anchor="middle">libraries</text>
+  <text x="110" y="152" text-anchor="middle">operating system</text>
+  <text x="110" y="180" text-anchor="middle" class="bad strong">own kernel</text>
+  <rect x="210" y="40" width="160" height="160" rx="8" class="blue"/>
+  <text x="290" y="64" text-anchor="middle" class="strong">VM 2</text>
+  <text x="290" y="96" text-anchor="middle" class="code">app</text>
+  <text x="290" y="124" text-anchor="middle">libraries</text>
+  <text x="290" y="152" text-anchor="middle">operating system</text>
+  <text x="290" y="180" text-anchor="middle" class="bad strong">own kernel</text>
+  <rect x="30" y="214" width="340" height="44" rx="8" class="ask"/>
+  <text x="200" y="241" text-anchor="middle">hypervisor (QEMU, KVM, Hyper-V)</text>
+  <rect x="30" y="272" width="340" height="44" rx="8" class="box"/>
+  <text x="200" y="299" text-anchor="middle">hardware</text>
+  <text x="640" y="26" text-anchor="middle" class="label">CONTAINERS</text>
+  <rect x="470" y="104" width="160" height="96" rx="8" class="blue"/>
+  <text x="550" y="128" text-anchor="middle" class="strong">container 1</text>
+  <text x="550" y="156" text-anchor="middle" class="code">app</text>
+  <text x="550" y="182" text-anchor="middle">libraries</text>
+  <rect x="650" y="104" width="160" height="96" rx="8" class="blue"/>
+  <text x="730" y="128" text-anchor="middle" class="strong">container 2</text>
+  <text x="730" y="156" text-anchor="middle" class="code">app</text>
+  <text x="730" y="182" text-anchor="middle">libraries</text>
+  <rect x="470" y="214" width="340" height="44" rx="8" class="ok"/>
+  <text x="640" y="241" text-anchor="middle">one shared kernel + container engine</text>
+  <rect x="470" y="272" width="340" height="44" rx="8" class="box"/>
+  <text x="640" y="299" text-anchor="middle">hardware</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of Docker and how they talk</title>
+  <desc id="desc">The Docker CLI sends requests over the Docker socket /var/run/docker.sock to dockerd. dockerd pulls images from a registry such as Docker Hub and asks containerd to run containers. containerd calls runc, which starts each container process on the Linux kernel.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="40" width="180" height="70" rx="8" class="blue"/>
+  <text x="110" y="70" text-anchor="middle" class="strong">Docker CLI</text>
+  <text x="110" y="94" text-anchor="middle" class="code">docker run ...</text>
+  <path d="M200 75 H320" class="line"/>
+  <text x="260" y="64" text-anchor="middle" class="code">API over</text>
+  <text x="260" y="98" text-anchor="middle" class="code">docker.sock</text>
+  <rect x="320" y="40" width="200" height="70" rx="8" class="ok"/>
+  <text x="420" y="70" text-anchor="middle" class="strong">Docker Engine</text>
+  <text x="420" y="94" text-anchor="middle" class="code">dockerd</text>
+  <path d="M520 75 H630" class="line"/>
+  <text x="575" y="64" text-anchor="middle" class="code">pull/push</text>
+  <rect x="630" y="40" width="190" height="70" rx="8" class="ask"/>
+  <text x="725" y="70" text-anchor="middle" class="strong">registry</text>
+  <text x="725" y="94" text-anchor="middle">Docker Hub, others</text>
+  <path d="M420 110 V150" class="line"/>
+  <rect x="320" y="150" width="200" height="50" rx="8" class="box"/>
+  <text x="420" y="180" text-anchor="middle" class="code">containerd</text>
+  <path d="M420 200 V230" class="line"/>
+  <rect x="320" y="230" width="200" height="40" rx="8" class="box"/>
+  <text x="420" y="255" text-anchor="middle" class="code">runc</text>
+  <path d="M520 250 H600" class="line"/>
+  <rect x="600" y="225" width="220" height="50" rx="8" class="blue"/>
+  <text x="710" y="255" text-anchor="middle">container process</text>
+  <rect x="20" y="290" width="800" height="30" rx="8" class="box"/>
+  <text x="420" y="310" text-anchor="middle">Linux kernel</text>
+  <rect x="20" y="140" width="270" height="130" rx="8" class="frame"/>
+  <text x="155" y="166" text-anchor="middle" class="label">DOCKER DESKTOP</text>
+  <text x="155" y="196" text-anchor="middle">macOS / Windows app that runs</text>
+  <text x="155" y="218" text-anchor="middle">dockerd and containerd in a</text>
+  <text x="155" y="240" text-anchor="middle">small Linux virtual machine</text>
+</svg>
