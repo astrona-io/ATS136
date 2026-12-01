@@ -1,0 +1,170 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats136-010-03
+course_id: ATS136
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Install Docker Engine And Run A First Container
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats136-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between Docker Desktop and Docker Engine.
+  source_readings:
+  - sections/section-010/module-30/course-010-desktop-or-engine.md
+  prompt: A team needs Docker on a new Ubuntu server in the cloud. Which product do they install?
+  options:
+  - id: a
+    text: Docker Desktop, because it includes Docker Engine.
+    explanation: Docker Desktop is a desktop app with a virtual machine; a server does not need it.
+  - id: b
+    text: Docker Engine from Docker's apt repository.
+    explanation: Correct. A Linux server runs Docker Engine directly on its kernel.
+  - id: c
+    text: Ubuntu's `docker.io` package, because it is the official Docker package.
+    explanation: '`docker.io` is maintained by Ubuntu, not Docker, and Docker''s guide removes it.'
+  correct_option: b
+  explanation: Docker Engine is for Linux servers. Docker Desktop wraps Docker Engine in a virtual machine for desktops.
+- id: ats136-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why the install adds Docker's GPG key.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  prompt: Why does the install save `docker.asc` in `/etc/apt/keyrings` before `apt update`?
+  options:
+  - id: a
+    text: apt needs the key to verify packages from Docker's repository; `Signed-By` points to it.
+    explanation: Correct. Without the key, apt refuses the repository.
+  - id: b
+    text: The key is the license that allows you to use Docker Engine.
+    explanation: The key only signs packages. Docker Engine is open source.
+  - id: c
+    text: The key logs you in to Docker Hub.
+    explanation: Docker Hub login uses `docker login`, not an apt key.
+  correct_option: a
+  explanation: apt checks the signature of every repository. The `Signed-By` line in `docker.sources` names the key for Docker's repository.
+- id: ats136-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a pinned Docker Engine version.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  prompt: You must install exactly Docker Engine `5:29.10.1-1~ubuntu.24.04~noble`. Which command does that?
+  options:
+  - id: a
+    text: '`sudo apt install docker-ce docker-ce-cli containerd.io`'
+    explanation: Without a version, apt installs the newest one.
+  - id: b
+    text: '`sudo apt install docker-ce=5:29.10.1-1~ubuntu.24.04~noble docker-ce-cli=5:29.10.1-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`'
+    explanation: Correct. `package=version` pins the version of the Engine and the CLI.
+  - id: c
+    text: '`sudo apt install docker.io=29.10.1`'
+    explanation: '`docker.io` is Ubuntu''s package, and the version string is not in the right form.'
+  correct_option: b
+  explanation: apt pins a version with `package=version`. The version string comes from `apt list --all-versions docker-ce`.
+- id: ats136-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add a user to the docker group without losing other groups.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  prompt: Which command lets the user `student` run `docker` without `sudo` and keeps their other groups?
+  options:
+  - id: a
+    text: '`sudo usermod -aG docker student`'
+    explanation: Correct. `-a` appends the group.
+  - id: b
+    text: '`sudo usermod -G docker student`'
+    explanation: Without `-a`, `student` loses every other group, including `sudo`.
+  - id: c
+    text: '`sudo chmod 777 /var/run/docker.sock`'
+    explanation: This opens the socket to every user and is reset when the service restarts.
+  correct_option: a
+  explanation: '`usermod -aG docker <user>` appends the `docker` group. The change takes effect at the next login or with `newgrp docker`.'
+- id: ats136-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a permission error on the Docker socket.
+  source_readings:
+  - sections/section-010/module-30/course-020-install-docker-engine.md
+  - sections/section-010/module-30/course-030-docker-version-and-info.md
+  prompt: Right after `sudo usermod -aG docker $USER`, `docker ps` in the same shell still says `permission denied while trying to connect to the docker API`. What is the fix?
+  options:
+  - id: a
+    text: Reinstall Docker Engine.
+    explanation: The install is fine; the shell does not have the group yet.
+  - id: b
+    text: Restart the `docker` service.
+    explanation: The service runs. The problem is the group of the shell.
+  - id: c
+    text: Log out and in again, or run `newgrp docker`, so the shell gets the new group.
+    explanation: Correct. Group membership is read when the shell starts.
+  correct_option: c
+  explanation: A running shell keeps the groups it started with. A new login, or `newgrp docker`, picks up the new group.
+- id: ats136-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the server version from docker version.
+  source_readings:
+  - sections/section-010/module-30/course-030-docker-version-and-info.md
+  prompt: Which command prints only the version of the running Docker Engine server?
+  options:
+  - id: a
+    text: '`docker --version`'
+    explanation: This prints only the client version, with a label and a build number.
+  - id: b
+    text: '`apt list docker-ce`'
+    explanation: This shows the installed package, not what the running server reports.
+  - id: c
+    text: '`docker version --format ''{{.Server.Version}}''`'
+    explanation: Correct. The template picks the server version field.
+  correct_option: c
+  explanation: '`--format` takes a Go template. `{{.Server.Version}}` is the version the daemon reports, so it also proves the daemon answers.'
+- id: ats136-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the state of a container after hello-world.
+  source_readings:
+  - sections/section-010/module-30/course-040-hello-world-explained.md
+  prompt: You ran `docker run --name hello-136-0301 hello-world`. `docker ps` shows no containers. Why?
+  options:
+  - id: a
+    text: The container was deleted when it ended.
+    explanation: Docker keeps a stopped container until you remove it, unless you used `--rm`.
+  - id: b
+    text: The program ended, so the container exited; `docker ps -a` shows it as `Exited (0)`.
+    explanation: Correct. `docker ps` lists only running containers.
+  - id: c
+    text: The run failed, because hello-world needs a port.
+    explanation: hello-world needs no port; it prints a message and exits.
+  correct_option: b
+  explanation: A container stops when its main program ends. It stays on disk, and `docker ps -a` lists it with its exit code.
+- id: ats136-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the pull lines of a first docker run.
+  source_readings:
+  - sections/section-010/module-30/course-040-hello-world-explained.md
+  prompt: Why does the first `docker run hello-world` print `Unable to find image 'hello-world:latest' locally`?
+  options:
+  - id: a
+    text: The install failed and Docker cannot store images.
+    explanation: The next lines show a successful pull, so storage works.
+  - id: b
+    text: The tag `latest` does not exist.
+    explanation: The tag exists; it is pulled right after the message.
+  - id: c
+    text: The image was not on the machine yet, so `dockerd` pulls it from Docker Hub before it runs.
+    explanation: Correct. Later runs use the local copy and skip these lines.
+  correct_option: c
+  explanation: Docker uses a local image when it has one. Otherwise it pulls it, with the tag `latest` when none is given.

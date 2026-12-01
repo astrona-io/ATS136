@@ -1,0 +1,175 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats136-010-01
+course_id: ATS136
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: What Is A Container?
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats136-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why an application can work on one computer and fail on another.
+  source_readings:
+  - sections/section-010/module-10/course-010-it-works-on-my-machine.md
+  prompt: A Python web app runs on your laptop. On a test server, it fails at start with an import error for its web framework. What is the most likely cause?
+  options:
+  - id: a
+    text: The code was changed when it was copied to the server.
+    explanation: Copying does not change the code. The difference is in what the server has installed.
+  - id: b
+    text: The server has a faster processor than the laptop.
+    explanation: Speed does not cause an import error. The error says a dependency is missing.
+  - id: c
+    text: The test server does not have the framework installed, or has a different version of it.
+    explanation: Correct. A missing or different dependency is the classic cause of "it works on my machine".
+  correct_option: c
+  explanation: A program depends on an interpreter, libraries and settings. When one of them is missing or different on another machine, the program fails there.
+- id: ats136-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what an image holds.
+  source_readings:
+  - sections/section-010/module-10/course-010-it-works-on-my-machine.md
+  prompt: Which description of an image is right?
+  options:
+  - id: a
+    text: A running copy of a program with its own process ID.
+    explanation: That describes a container, which is a process started from an image.
+  - id: b
+    text: A complete computer in software with its own kernel.
+    explanation: That describes a virtual machine. An image has no kernel of its own.
+  - id: c
+    text: A package that holds a program together with the files and settings it needs to run.
+    explanation: Correct. The image carries the program and its dependencies, so every machine starts the same files.
+  correct_option: c
+  explanation: An image is the package. A container is the running process that starts from it.
+- id: ats136-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe a container as an isolated process.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: On a Linux host, what is a running container?
+  options:
+  - id: a
+    text: A small virtual machine that boots its own Linux kernel.
+    explanation: A container does not boot a kernel. It runs on the host kernel.
+  - id: b
+    text: A compressed file that the host unpacks into a folder.
+    explanation: That is closer to an image. A container is a running process.
+  - id: c
+    text: A normal process that the kernel gives its own view of processes, network, files and host name.
+    explanation: Correct. A container is a process with namespaces and cgroups around it.
+  - id: d
+    text: A user account with limited rights.
+    explanation: User accounts do not give a separate process list or network.
+  correct_option: c
+  explanation: The container engine asks the Linux kernel for namespaces and a cgroup, then starts the program inside them. On the host it is still a normal process.
+- id: ats136-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the kernel feature that limits what a container can see.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: Inside a container, `ps` shows only one process with PID 1, although the host runs many processes. Which Linux kernel feature causes this?
+  options:
+  - id: a
+    text: A control group, which hides processes that use too much memory.
+    explanation: Control groups limit how much a process may use; they do not hide other processes.
+  - id: b
+    text: A PID namespace, which gives the container its own process list.
+    explanation: Correct. Namespaces decide what a process can see.
+  - id: c
+    text: The image, which deletes the other processes.
+    explanation: An image holds files. It cannot remove processes from the host.
+  correct_option: b
+  explanation: Namespaces isolate what a process sees (processes, network, mounts, host name). Control groups limit what it uses.
+- id: ats136-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the kernel feature that limits what a container may use.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: You want one container to use at most 256 MiB of memory. Which Linux kernel feature enforces such a limit?
+  options:
+  - id: a
+    text: A control group (cgroup).
+    explanation: Correct. Control groups cap memory, CPU time and the number of processes.
+  - id: b
+    text: A mount namespace.
+    explanation: A mount namespace gives the container its own file system tree; it does not limit memory.
+  - id: c
+    text: A network namespace.
+    explanation: A network namespace gives the container its own network interfaces; it does not limit memory.
+  correct_option: a
+  explanation: Namespaces decide what a container sees; control groups decide how much it may use.
+- id: ats136-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a container shares the host kernel.
+  source_readings:
+  - sections/section-010/module-10/course-020-a-container-is-an-isolated-process.md
+  prompt: You run `uname -r` on a Linux host and then inside an Alpine Linux container on that host. What do you see?
+  options:
+  - id: a
+    text: An Alpine kernel version inside the container.
+    explanation: Alpine provides the files of the container, not a kernel.
+  - id: b
+    text: An error, because containers cannot run `uname`.
+    explanation: Containers can run normal programs such as `uname`.
+  - id: c
+    text: The same kernel version both times, because the container uses the host kernel.
+    explanation: Correct. A container is a process on the host kernel; it has no kernel of its own.
+  correct_option: c
+  explanation: Every container on a host shares that host's kernel. The image only provides the files.
+- id: ats136-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare a container with a virtual machine.
+  source_readings:
+  - sections/section-010/module-10/course-030-containers-and-virtual-machines.md
+  prompt: Which statement about containers and virtual machines is true?
+  options:
+  - id: a
+    text: Containers boot a full operating system, so they start slower than virtual machines.
+    explanation: It is the other way round. A container starts a process; a virtual machine boots an operating system.
+  - id: b
+    text: Virtual machines are always smaller on disk than containers.
+    explanation: A virtual machine carries a full operating system and is usually gigabytes; a container image is often megabytes.
+  - id: c
+    text: Containers and virtual machines need a hypervisor.
+    explanation: Only virtual machines need a hypervisor. Containers use kernel features.
+  - id: d
+    text: Each virtual machine runs its own kernel; containers on one host share the host kernel.
+    explanation: Correct. This is the key difference, and it explains the others.
+  correct_option: d
+  explanation: A virtual machine has virtual hardware and its own kernel. A container is an isolated process on the shared host kernel, so it starts faster and is smaller.
+- id: ats136-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between a container and a virtual machine for a scenario.
+  source_readings:
+  - sections/section-010/module-10/course-030-containers-and-virtual-machines.md
+  prompt: You must run a Windows-only program on a Linux server. Which option works?
+  options:
+  - id: a
+    text: A Linux container started from a Windows image.
+    explanation: A Linux container uses the Linux host kernel, which cannot run a Windows program.
+  - id: b
+    text: A virtual machine that runs Windows.
+    explanation: Correct. A virtual machine can boot another operating system with its own kernel.
+  - id: c
+    text: A container with a larger cgroup memory limit.
+    explanation: More memory does not change the kernel the program needs.
+  correct_option: b
+  explanation: Containers share the host kernel, so they only run programs for that kernel. A different operating system needs a virtual machine.
