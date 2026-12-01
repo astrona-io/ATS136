@@ -6,6 +6,7 @@
 training:
   id: ATS136
   title: 'Docker Fundamentals: Container Basics'
+  maturity: alpha
   description: 'Beginner course material for the Container Basics domain of Docker Fundamentals: what
     a container is, how it differs from a virtual machine, the parts of Docker, and how to install Docker
     Engine on Ubuntu and run a first container.
@@ -109,6 +110,11 @@ modules:
     - Install Docker Engine from Docker's own apt repository on Ubuntu
     - Let a normal user run docker through the docker group
     - Run hello-world in a named container and read the Engine version
+    tags:
+    - docker-engine
+    - install
+    - docker-group
+    - hello-world
     resources:
     - name: Install Docker Engine on Ubuntu
       url: https://docs.docker.com/engine/install/ubuntu/
